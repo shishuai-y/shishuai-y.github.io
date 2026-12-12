@@ -26,7 +26,7 @@ export default function ParticleField() {
       const end = width - start;
       for (let row = 0; row < 30; row++) {
         const depth = row / 29;
-        ctx.fillStyle = row < 15 ? "#62ead6" : "#78baff";
+        ctx.fillStyle = row < 15 ? "#168780" : "#3277b2";
         for (let x = start; x < width; x += 6) {
           const u = (x - start) / end;
           const wave = Math.sin(u * 7.4 + depth * 2.3 + phase * 0.7);
@@ -48,7 +48,7 @@ export default function ParticleField() {
         if (!ctx) return;
         const d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d >= radius) return;
-        ctx.strokeStyle = `rgba(103,213,212,${alpha * (1 - d / radius)})`;
+        ctx.strokeStyle = `rgba(16,111,125,${alpha * (1 - d / radius)})`;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -57,7 +57,7 @@ export default function ParticleField() {
       points.forEach((p, i) => {
         for (let j = i + 1; j < points.length; j++) link(p, points[j], 124, 0.2);
         if (pointer && !motion.matches) link(p, pointer, 155, 0.65);
-        ctx.fillStyle = i % 3 ? "rgba(146,193,255,.4)" : "rgba(102,230,194,.55)";
+        ctx.fillStyle = i % 3 ? "rgba(36,98,166,.35)" : "rgba(13,126,113,.45)";
         ctx.beginPath();
         ctx.arc(p.x, p.y, i % 3 ? 1.5 : 2.2, 0, Math.PI * 2);
         ctx.fill();
