@@ -597,8 +597,8 @@ export default function Home() {
         <section className="section awards-section" id="awards">
           <div className="shell">
             <div className="section-heading awards-heading">
-              <h2 lang="zh-CN">指导学生获奖</h2>
-              <p className="award-count" lang="zh-CN">{studentAwards.length} 项竞赛</p>
+              <h2>Student Awards</h2>
+              <p className="award-count">{studentAwards.length} competitions</p>
             </div>
             <div className="award-scroll" role="region" aria-label="Awards of supervised students" tabIndex={0}>
             <ol className="award-list" lang="zh-CN">
