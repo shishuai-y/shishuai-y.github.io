@@ -303,7 +303,7 @@ export default function Home() {
         <ParticleField />
         <div className="shell hero-grid">
           <div className="hero-copy">
-            <h1>Shishuai Yang</h1>
+            <h1>Shishuai <em>Yang</em></h1>
             <div className="intro" lang="en">
               <p>
                 Dr. Shishuai Yang is a lecturer at Zhengzhou University of Aeronautics.
@@ -351,10 +351,6 @@ export default function Home() {
                 height="1200"
               />
             </div>
-            <div className="portrait-note">
-              <span>Research focus</span>
-              <strong>Security at scale</strong>
-            </div>
           </div>
         </div>
       </section>
@@ -370,8 +366,8 @@ export default function Home() {
               <li>
                 <span className="news-entry-icon" aria-hidden="true">🎉</span>
                 <div className="news-entry-text">
-                  <time dateTime="2026-09">Sep 2026:</time>
-                  <span>One paper accepted by ESWA 2027</span>
+                  <time dateTime="2026-09">Sep 2026</time>
+                  <span><a href="./papers/eswa2027-evidencemalgraph.pdf" target="_blank" rel="noreferrer">EvidenceMalGraph</a> accepted by Expert Systems with Applications (ESWA 2027).</span>
                 </div>
               </li>
             </ul>

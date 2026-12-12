@@ -51,8 +51,26 @@ export default function MotionEffects() {
     };
 
     preference.addEventListener("change", handlePreference);
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>(".site-header nav a"));
+    const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+    const updateNavigation = () => {
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      let current = -1;
+      sections.forEach((section, index) => {
+        if (section && (atBottom || section.getBoundingClientRect().top <= 145)) current = index;
+      });
+      links.forEach((link, index) => {
+        if (index === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    updateNavigation();
+    window.addEventListener("scroll", updateNavigation, { passive: true });
+    window.addEventListener("resize", updateNavigation);
     document.addEventListener("focusin", handleFocus);
     return () => {
+      window.removeEventListener("scroll", updateNavigation);
+      window.removeEventListener("resize", updateNavigation);
       showAll();
       for (const element of elements) element.classList.remove("reveal-target");
       preference.removeEventListener("change", handlePreference);

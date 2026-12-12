@@ -19,6 +19,27 @@ export default function ParticleField() {
     function draw() {
       if (!ctx) return;
       ctx.clearRect(0, 0, width, height);
+      // Sweep a dotted surface behind the portrait, fading out under the bio.
+      const compact = width <= 680;
+      const band = compact ? 180 : height;
+      const start = compact ? 0 : width * 0.36;
+      const end = width - start;
+      for (let row = 0; row < 30; row++) {
+        const depth = row / 29;
+        ctx.fillStyle = row < 15 ? "#62ead6" : "#78baff";
+        for (let x = start; x < width; x += 6) {
+          const u = (x - start) / end;
+          const wave = Math.sin(u * 7.4 + depth * 2.3 + phase * 0.7);
+          let y = band * (0.84 - 0.44 * u + wave * 0.23 + (depth - 0.5) * 0.42);
+          if (pointer && !motion.matches) {
+            const distance = Math.hypot(x - pointer.x, y - pointer.y);
+            y -= 22 * Math.exp(-distance * distance / 9000);
+          }
+          ctx.globalAlpha = u * u * (0.28 + 0.58 * Math.sin(depth * Math.PI));
+          ctx.fillRect(x, y, 1.65, 1.65);
+        }
+      }
+      ctx.globalAlpha = 1;
       const points = seeds.slice(0, Math.max(16, Math.ceil(width * height / 7500))).map(p => ({
         x: p.x * width + 16 * Math.cos(phase + p.angle),
         y: p.y * height + 16 * Math.sin(phase + p.angle),
@@ -27,16 +48,16 @@ export default function ParticleField() {
         if (!ctx) return;
         const d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d >= radius) return;
-        ctx.strokeStyle = `rgba(29,104,155,${alpha * (1 - d / radius)})`;
+        ctx.strokeStyle = `rgba(103,213,212,${alpha * (1 - d / radius)})`;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
         ctx.stroke();
       }
       points.forEach((p, i) => {
-        for (let j = i + 1; j < points.length; j++) link(p, points[j], 124, 0.35);
+        for (let j = i + 1; j < points.length; j++) link(p, points[j], 124, 0.2);
         if (pointer && !motion.matches) link(p, pointer, 155, 0.65);
-        ctx.fillStyle = i % 3 ? "rgba(38,88,176,.45)" : "rgba(0,132,126,.55)";
+        ctx.fillStyle = i % 3 ? "rgba(146,193,255,.4)" : "rgba(102,230,194,.55)";
         ctx.beginPath();
         ctx.arc(p.x, p.y, i % 3 ? 1.5 : 2.2, 0, Math.PI * 2);
         ctx.fill();
