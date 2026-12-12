@@ -249,6 +249,13 @@ const courses = [
 
 const studentAwards = [
   {
+    competition: "全国大学生数学建模竞赛",
+    prizes: [
+      { text: "省级一等奖 × 1", place: 1 },
+      { text: "省级二等奖 × 1", place: 2 },
+    ],
+  },
+  {
     competition: "河南省“金盾信安杯”网络与数据安全大赛",
     edition: "第七届",
     prizes: [{ text: "省级三等奖", place: 3 }],
@@ -590,8 +597,8 @@ export default function Home() {
         <section className="section awards-section" id="awards">
           <div className="shell">
             <div className="section-heading awards-heading">
-              <h2>Student Awards</h2>
-              <p className="award-count">{studentAwards.length} competitions</p>
+              <h2 lang="zh-CN">指导学生获奖</h2>
+              <p className="award-count" lang="zh-CN">{studentAwards.length} 项竞赛</p>
             </div>
             <div className="award-scroll" role="region" aria-label="Awards of supervised students" tabIndex={0}>
             <ol className="award-list" lang="zh-CN">
@@ -602,7 +609,7 @@ export default function Home() {
                   </div>
                   <div className="award-body">
                     <h3>{award.competition}</h3>
-                    <p className="award-edition">{award.edition}</p>
+                    {award.edition && <p className="award-edition">{award.edition}</p>}
                   </div>
                   <ul className="award-results" aria-label="Prizes">
                     {award.prizes.map((prize) => (
@@ -626,7 +633,7 @@ export default function Home() {
             <p>Cybersecurity researcher and lecturer.</p>
           </div>
           <a href="mailto:shishuai@zua.edu.cn">shishuai@zua.edu.cn</a>
-          <p className="updated">Last updated: October 7, 2026</p>
+          <p className="updated">Last updated: December 12, 2026</p>
         </div>
       </footer>
     </main>
